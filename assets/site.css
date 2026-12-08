@@ -30,6 +30,10 @@ h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.012em; }
 a.card:hover { border-color: var(--accent); }
 
 .step { color: var(--accent); font-weight: 600; font-size: 15px; display: block; margin-bottom: 8px; }
+.card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.card-icon { width: 48px; height: 48px; border-radius: var(--radius-inner); object-fit: cover; flex: none; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .28); }
+.card-head .step { margin-bottom: 2px; }
+.card-head h3 { margin: 0; }
 footer { padding-block: 32px 48px; font-size: 15px; }
 
 /* o brilho acompanha a altura da seção para não ser cortado em linha reta */
