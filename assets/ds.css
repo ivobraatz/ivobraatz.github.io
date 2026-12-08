@@ -1,0 +1,420 @@
+/* Carrosséis de Alta Retenção — generated from tokens.json */
+:root, [data-theme="escuro"] {
+  --paper: #151515; /* Fundo do slide. Tech escuro #151515 (dos exemplos); Tech claro #F2F2F7 = systemGray6 da Apple. Editorial A/B/C: papel com grão (`grain-opacity`). */
+  --ink: #ffffff; /* Texto principal (Apple `label`: branco no escuro, preto no claro) sobre `paper` e sobre vidro. Editorial: tinta de cada tema. */
+  --accent: #0091ff; /* Azul do sistema Apple (`systemBlue`: #0091FF escuro, #0088FF claro). Título-destaque, ícones ativos e o fundo tingido do botão principal. Escuro 5,7:1 sobre `paper`. Claro 3,2:1 — só título ≥ 72px ou preenchimento. Editorial: palavra em script etc. (A laranja/paper 2,97:1, só texto grande). */
+  --accent-2: #d7f230; /* Acento secundário. Tech: verde-limão do chip **Salve** — só preenchimento, texto `paper` escuro por cima (14:1). B: azul claro sobre `closing`; C: amarelo só como preenchimento com `ink`; A: igual a `accent`. */
+  --impact: #0091ff; /* Fundo do vidro tingido (botão principal, círculo de enviar) e do slide de impacto. Apple: cor só no fundo da ação principal, uma por slide. Texto `on-impact`. */
+  --on-impact: #ffffff; /* Texto/símbolo sobre `impact`. Branco sobre #0091FF 3,2:1 e sobre #0088FF 3,5:1 — só símbolo ou texto ≥ 24px no canvas, peso 600. B 5,3:1; A 3,4:1, C 3,6:1 só texto grande. */
+  --closing: #0e0e0e; /* Fundo do slide escuro / de encerramento (lista com check, CTA). Texto em `on-closing`. No tema C (não definido na fonte) usa o grafite do texto. */
+  --on-closing: #fcfcfc; /* Texto sobre `closing` (19:1 / 12:1 / 10:1). Destaques sobre `closing` podem usar `accent` (A 5,7:1) ou `accent-2` (B 4,8:1; C 6,8:1). */
+  --pill: #d7f230; /* Verde-limão da pílula/elipse atrás da palavra final do título, sempre com contorno `ink` e texto `ink` (13:1). Igual nos três temas. */
+  --card: #ffffff; /* Cartão branco do mockup de post e do card de perfil, com `shadow-card`. */
+  --ghost: rgba(255, 255, 255, 0.08); /* Palavra fantasma: palavra gigante do título repetida ao fundo, `ink` a 10% (faixa permitida 8–12%). Decorativa, nunca carrega informação. */
+  --glass: rgba(28, 28, 30, 0.42); /* Liquid Glass **regular**: tinta sobre o blur (`blur-glass` + saturate 180%). Para cards com texto (prompt, callout) e chips. Base opaca equivalente para export: `glass-fallback`. */
+  --glass-solid: #ffffff; /* Card branco opaco (prompt claro, "Salve este conteúdo") — texto preto por cima. É material de conteúdo, não vidro. */
+  --glass-border: rgba(255, 255, 255, 0.14); /* Contorno fino (1px) de todo vidro, por baixo do aro especular. No claro é branco (a luz na borda), nunca cinza. */
+  --ink-muted: rgba(235, 235, 245, 0.6); /* Apple `secondaryLabel`: rótulos mono, "Prompt para testar", microfone. Escuro: 6,1:1 sobre `paper` e 5,9:1 sobre o vidro. Claro: 3,3:1 — valor exato da Apple, abaixo de 4,5:1; só rótulos ≥ 20px no canvas, nunca corpo. */
+  --chip: #2c2c2e; /* Apple `systemGray5`: preenchimento sólido de botão neutro quando não há vidro (export sem blur). Símbolo `ink` por cima. */
+  --glow: rgba(0, 145, 255, 0.45); /* Brilho de cor atrás de objeto 3D e o traço de pincel com motion blur (`MotionStreak`). Decorativo. */
+  --glass-clear: rgba(255, 255, 255, 0.06); /* Liquid Glass **clear**: quase transparente, só sobre fundo rico (foto, render). Se o fundo é claro, sempre com `glass-dim` atrás. */
+  --glass-dim: rgba(0, 0, 0, 0.35); /* Camada de escurecimento de 35% que a Apple manda pôr atrás do vidro clear quando o conteúdo por baixo é claro. */
+  --glass-rim: rgba(255, 255, 255, 0.55); /* Aro especular: o brilho da luz batendo na borda superior-esquerda do vidro (gradiente que some até o meio e volta fraco embaixo à direita). */
+  --glass-rim-low: rgba(255, 255, 255, 0.1); /* Ponta fraca do aro especular (borda inferior-direita) e reflexo interno de baixo. */
+  --glass-fallback: #1c1c1e; /* Apple `systemGray6`/fundo secundário: a cor opaca do vidro quando o export não suporta blur. `ink` por cima: 17:1. */
+  --separator: rgba(84, 84, 88, 0.65); /* Apple `separator`: linhas divisórias dentro de cards e listas (0,5–1px). Nunca como borda de vidro nem como cor de texto. */
+  --sys-green: #30d158; /* Apple `systemGreen`: status positivo (Postado, Concluído). Sempre com rótulo/ícone, nunca só a cor. */
+  --sys-orange: #ff9230; /* Apple `systemOrange`: em andamento / atenção. */
+  --sys-red: #ff4245; /* Apple `systemRed`: erro / atrasado. Difere do verde também em luminosidade e vem com texto. */
+  --sys-purple: #db34f2; /* Apple `systemPurple`: categoria (Ideias) e os objetos 3D de profundidade. */
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.25), 0 24px 64px rgba(0, 0, 0, 0.45); /* Sombra em 2 camadas (contato curto + difusa longa) de card/vidro grande. Superfície maior = sombra mais funda. */
+  --shadow-chip: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.25); /* Sombra leve de chip/botão de vidro pequeno. */
+  --shadow-device: 0 60px 120px rgba(0, 0, 0, 0.55); /* Sombra do celular/notebook que vaza pela borda. */
+}
+[data-theme="claro"] {
+  --paper: #f2f2f7;
+  --ink: #000000;
+  --accent: #0088ff;
+  --accent-2: #d7f230;
+  --impact: #0088ff;
+  --on-impact: #ffffff;
+  --closing: #151515;
+  --on-closing: #fcfcfc;
+  --pill: #d7f230;
+  --card: #ffffff;
+  --ghost: rgba(21, 21, 21, 0.08);
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --ink-muted: rgba(60, 60, 67, 0.6);
+  --chip: #e5e5ea;
+  --glow: rgba(0, 136, 255, 0.22);
+  --glass-clear: rgba(255, 255, 255, 0.18);
+  --glass-dim: rgba(0, 0, 0, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(255, 255, 255, 0.4);
+  --glass-fallback: #ffffff;
+  --separator: rgba(60, 60, 67, 0.29);
+  --sys-green: #34c759;
+  --sys-orange: #ff8d28;
+  --sys-red: #ff383c;
+  --sys-purple: #cb30e0;
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 56px rgba(0, 0, 0, 0.14);
+  --shadow-chip: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+[data-theme="laranja"] {
+  --paper: #f2f0ec;
+  --ink: #1a1a1a;
+  --accent: #f15a1f;
+  --accent-2: var(--accent);
+  --impact: #f15a1f;
+  --on-impact: #ffffff;
+  --closing: #0e0e0e;
+  --on-closing: #ffffff;
+  --pill: #d7f230;
+  --card: #ffffff;
+  --ghost: rgba(26, 26, 26, 0.1);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --ink-muted: #6b6b6b;
+  --chip: #e7e4de;
+  --glow: rgba(241, 90, 31, 0.35);
+  --glass-clear: rgba(255, 255, 255, 0.18);
+  --glass-dim: rgba(0, 0, 0, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(255, 255, 255, 0.4);
+  --glass-fallback: #ffffff;
+  --separator: rgba(60, 60, 67, 0.29);
+  --sys-green: #34c759;
+  --sys-orange: #ff8d28;
+  --sys-red: #ff383c;
+  --sys-purple: #cb30e0;
+  --shadow-card: 0 24px 48px rgba(0, 0, 0, 0.14);
+}
+[data-theme="azul"] {
+  --paper: #eceef2;
+  --ink: #0f2a5c;
+  --accent: #2f6bdb;
+  --accent-2: #4da8f0;
+  --impact: #2b66d6;
+  --on-impact: #ffffff;
+  --closing: #123173;
+  --on-closing: #ffffff;
+  --pill: #d7f230;
+  --card: #ffffff;
+  --ghost: rgba(15, 42, 92, 0.1);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --ink-muted: #4a5a78;
+  --chip: #dfe3ea;
+  --glow: rgba(47, 107, 219, 0.35);
+  --glass-clear: rgba(255, 255, 255, 0.18);
+  --glass-dim: rgba(0, 0, 0, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(255, 255, 255, 0.4);
+  --glass-fallback: #ffffff;
+  --separator: rgba(60, 60, 67, 0.29);
+  --sys-green: #34c759;
+  --sys-orange: #ff8d28;
+  --sys-red: #ff383c;
+  --sys-purple: #cb30e0;
+  --shadow-card: 0 24px 48px rgba(0, 0, 0, 0.14);
+}
+[data-theme="selo"] {
+  --paper: #f7f3ec;
+  --ink: #3a3a3a;
+  --accent: #3d8bd6;
+  --accent-2: #f2c230;
+  --impact: #3d8bd6;
+  --on-impact: #ffffff;
+  --closing: #3a3a3a;
+  --on-closing: #f7f3ec;
+  --pill: #d7f230;
+  --card: #ffffff;
+  --ghost: rgba(58, 58, 58, 0.1);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --ink-muted: #6b6b6b;
+  --chip: #ece6db;
+  --glow: rgba(61, 139, 214, 0.35);
+  --glass-clear: rgba(255, 255, 255, 0.18);
+  --glass-dim: rgba(0, 0, 0, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(255, 255, 255, 0.4);
+  --glass-fallback: #ffffff;
+  --separator: rgba(60, 60, 67, 0.29);
+  --sys-green: #34c759;
+  --sys-orange: #ff8d28;
+  --sys-red: #ff383c;
+  --sys-purple: #cb30e0;
+  --shadow-card: 0 24px 48px rgba(0, 0, 0, 0.14);
+}
+:root {
+  --safe-x: 80px; /* Margem de segurança lateral. Nenhum texto encosta a menos disso da borda. */
+  --safe-y: 70px; /* Margem de segurança no topo e na base. */
+  --chrome-offset: 50px; /* Distância do header ao topo e do footer à base. */
+  --gap-sm: 16px; /* Entre itens de lista e entre palavra e marca-texto. */
+  --gap-md: 32px; /* Entre título e corpo. */
+  --gap-lg: 64px; /* Entre blocos (corpo → caixa de seleção / lista). */
+  --radius-none: 0; /* Caixa de seleção, alças, marca-texto: cantos vivos de ferramenta de design. */
+  --radius-card: 36px; /* Cards de vidro (prompt, callout, mockup). Cantos internos concêntricos: `radius-inner` = 36 − padding. */
+  --radius-inner: 12px; /* Raio de elemento dentro de card com 24px de padding (36 − 24): ícone do callout, cartões internos. Concentricidade Apple. */
+  --radius-device: 64px; /* Cantos do mockup de celular. */
+  --radius-pill: 999px; /* Cápsula: chips, botões, círculo de enviar, avatares — todo controle Tech é cápsula ou círculo. */
+  --canvas-w: 1080px; /* Largura do slide. */
+  --canvas-h: 1350px; /* Altura padrão (4:5, retrato). */
+  --canvas-h-tall: 1440px; /* Variante opcional 3:4. */
+  --grain-opacity: 0.08; /* Textura de grão: obrigatória nos temas editoriais (6–10%); opcional e mais baixa (0.04) no Tech. */
+  --photo-overlay: 0.3; /* Overlay escuro/claro sobre foto quando há texto por cima (20–40%). */
+  --tilt-card: 3deg; /* Rotação do mockup de post (±3°). */
+  --tilt-hand: -14deg; /* Inclinação da nota manuscrita (−10° a −20°). */
+  --blur-glass: 20px; /* Blur do Liquid Glass regular (sempre com saturate(180%)). Vidro grande pode ir a 28px. */
+  --blur-glass-clear: 8px; /* Blur do Liquid Glass clear — deixa o fundo rico aparecer. */
+  --blur-depth: 14px; /* Objeto em primeiro plano fora de foco (profundidade de campo): pedras, partículas, cantos de notebook. */
+  --blur-bg: 6px; /* Foto de fundo (ambiente) atrás do personagem/objeto em foco. */
+  --blur-motion: 28px; /* Desfoque direcional (horizontal) do traço de pincel e de objetos em movimento. */
+  --font-sans: Sora, Manrope, Satoshi, system-ui, sans-serif;
+  --font-script: "Playfair Display", "Instrument Serif", Georgia, serif;
+  --font-editorial: "DM Serif Display", Fraunces, Georgia, serif;
+  --font-hand: Caveat, "Gochi Hand", "Shadows Into Light", cursive;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --font-condensed: Anton, "Bebas Neue", Impact, sans-serif;
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  --text-tech-title: 600 92px/1.02 var(--font-apple); /* Título Tech em SF Pro Display (Inter fora da Apple), 600, tracking negativo de display. 2ª linha/palavra-chave em `accent`. */
+  --text-tech-lead: 300 40px/1.3 var(--font-apple); /* Subtítulo/corpo Tech: leve (300) com 2–5 palavras em `tech-lead-strong`. */
+  --text-tech-lead-strong: 600 40px/1.3 var(--font-apple); /* Ênfase dentro de `tech-lead`. */
+  --text-display-condensed: 400 420px/0.86 var(--font-condensed); /* Palavra-herói gigante em caixa alta na capa (o nome do produto), atravessada pelo objeto/personagem em primeiro plano. */
+  --text-prompt: 400 30px/1.5 var(--font-apple); /* Texto dentro do PromptCard, termina com cursor `|`. */
+  --text-label: 400 20px/1.2 var(--font-apple); /* Rótulo do card, em `ink-muted`. */
+  --text-mono-label: 500 16px/1.35 var(--font-mono); /* Rótulos do header (série e @/ano), caixa alta, `ink-muted`, 2 linhas. */
+  --text-chip-label: 500 19px/1 var(--font-apple); /* Texto dos chips do footer (@perfil, Salve, Siga). */
+  --text-title-xl: 800 110px/0.95 var(--font-sans); /* Título de capa. Sans pesada; sempre acompanhada de 1 palavra em `script`. */
+  --text-title: 700 80px/1 var(--font-sans); /* Título dos slides de conteúdo (faixa 72–110px). */
+  --text-script: italic 500 120px/0.9 var(--font-script); /* A palavra de destaque, 1,1–1,4× o título, em `accent`, sobrepondo parcialmente a linha vizinha. */
+  --text-editorial: 400 140px/0.92 var(--font-editorial); /* Título editorial em serifa display (110–160px), para capas mais revista. Não misturar com `title-xl` no mesmo slide. */
+  --text-body: 400 36px/1.3 var(--font-sans); /* Corpo (32–40px). Máx. ~25 palavras por slide; destaque 1–3 palavras com `body-strong`, sublinhado ou marca-texto. */
+  --text-body-strong: 700 36px/1.3 var(--font-sans); /* As 1–3 palavras em negrito dentro do corpo. */
+  --text-hand: 500 40px/1.1 var(--font-hand); /* Nota manuscrita (30–44px), inclinada −10° a −20°, e a frase-regra dentro da caixa de seleção. */
+  --text-chrome: 500 22px/1.2 var(--font-sans); /* Header a ~50px do topo (22–24px). */
+  --text-footer: 500 19px/1.2 var(--font-sans); /* Footer centralizado a ~50px da base (18–20px). */
+}
+.tech-title {
+  font-family: var(--font-apple);
+  font-size: 92px;
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.tech-lead {
+  font-family: var(--font-apple);
+  font-size: 40px;
+  line-height: 1.3;
+  font-weight: 300;
+  letter-spacing: -0.012em;
+}
+.tech-lead-strong {
+  font-family: var(--font-apple);
+  font-size: 40px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.display-condensed {
+  font-family: var(--font-condensed);
+  font-size: 420px;
+  line-height: 0.86;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.prompt {
+  font-family: var(--font-apple);
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.006em;
+}
+.label {
+  font-family: var(--font-apple);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.chip-label {
+  font-family: var(--font-apple);
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title-xl {
+  font-family: var(--font-sans);
+  font-size: 110px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.script {
+  font-family: var(--font-script);
+  font-size: 120px;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.editorial {
+  font-family: var(--font-editorial);
+  font-size: 140px;
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hand {
+  font-family: var(--font-hand);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.chrome {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.footer {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.tx-glass { position: relative; isolation: isolate; color: var(--ink); border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 40%), var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(180%); backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), var(--shadow-card); }
+.tx-glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 1;
+  background: linear-gradient(135deg, var(--glass-rim) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, var(--glass-rim-low) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tx-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 60%); }
+/* clear: quase transparente, só sobre fundo rico; dim de 35% atrás quando o fundo é claro */
+.tx-glass--clear { background: var(--glass-clear); -webkit-backdrop-filter: blur(var(--blur-glass-clear)) saturate(160%); backdrop-filter: blur(var(--blur-glass-clear)) saturate(160%); }
+.tx-glass--dim { background: linear-gradient(var(--glass-clear), var(--glass-clear)), var(--glass-dim); }
+/* tinted: vidro "manchado" com a cor de acento — só a ação principal */
+.tx-glass--tint { background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%), var(--impact); color: var(--on-impact); border-color: rgba(255, 255, 255, .28); }
+/* card de conteúdo branco (material sólido, não vidro) */
+.tx-glass--light { background: var(--glass-solid); color: #000000; border-color: rgba(0, 0, 0, .04);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--shadow-card); }
+.tx-glass--light::before, .tx-glass--light::after { display: none; }
+@media (prefers-reduced-transparency: reduce) { .tx-glass { background: var(--glass-fallback); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.tx-glass--light .tx-prompt__label { color: rgba(60, 60, 67, .6); }
+.tx-prompt__text { margin: 16px 0 0; font: 400 30px/1.45 var(--font-apple); letter-spacing: -.006em; }
+.tx-prompt__text::after { content: ""; display: inline-block; width: 3px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; border-radius: 2px; background: var(--accent); animation: tx-caret 1s steps(1) infinite; }
+@keyframes tx-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tx-prompt__text::after { animation: none; } }
+.tx-prompt__bar { display: flex; align-items: center; margin-top: 26px; gap: 18px; }
+/* botões circulares: vidro neutro (+) e vidro tingido (enviar). Raio interno concêntrico = cápsula. */
+.tx-round { position: relative; width: 56px; height: 56px; border-radius: var(--radius-pill); display: grid; place-items: center; flex: none; color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim), var(--shadow-chip); }
+.tx-glass--light .tx-round { background: linear-gradient(180deg, #ffffff, #f2f2f7); color: #000; border-color: rgba(0, 0, 0, .06); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+.tx-round svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tx-round--send, .tx-glass--light .tx-round--send { background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 60%), var(--impact); color: var(--on-impact);
+  border: 1px solid rgba(255, 255, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px var(--glow); }
+.tx-mic { margin-left: auto; color: var(--ink-muted); }
+.tx-glass--light .tx-mic { color: rgba(60, 60, 67, .6); }
+.tx-mic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* ---------- Callout ---------- */
+.tx-callout { display: inline-flex; align-items: center; gap: 22px; padding: 24px; box-sizing: border-box; font: 400 28px/1.3 var(--font-apple); letter-spacing: -.008em; }
+.tx-callout b { font-weight: 600; color: var(--accent); }
+.tx-glass--light.tx-callout b { color: #000; }
+.tx-callout__icon { width: 64px; height: 64px; border-radius: var(--radius-inner); display: grid; place-items: center; flex: none; color: var(--on-impact);
+  font: 700 30px/1 var(--font-apple);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 60%), var(--impact); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+.tx-callout__icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.tx-callout .tx-round--send { margin-left: 12px; }
+
+/* ---------- Código + botão ---------- */
+.tx-code { display: inline-block; padding: 28px 72px; border-radius: var(--radius-inner); background: var(--glass-fallback); color: var(--ink);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-rim-low); font: 600 84px/1 var(--font-apple); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.tx-button { display: inline-flex; align-items: center; justify-content: center; height: 64px; padding: 0 44px; border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 55%), var(--impact); color: var(--on-impact); font: 590 24px/1 var(--font-apple);
+  border: 1px solid rgba(255, 255, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 30px var(--glow); }
+.tx-button b { font-weight: 700; }
+
+/* ---------- Device ---------- */
+.tx-phone { position: absolute; width: 520px; height: 1080px; border-radius: var(--radius-device); background: #0b0b0c; padding: 18px; box-sizing: border-box;
+  box-shadow: var(--shadow-device), inset 0 0 0 3px #3a3b3e, inset 0 0 0 5px #1a1a1c; transform: perspective(1800px) rotateY(-14deg) rotateZ(4deg); }
+.tx-phone__screen { width: 100%; height: 100%; border-radius: calc(var(--radius-device) - 18px); background: #f2f2f7; overflow: hidden; position: relative; color: #000; padding: 90px 30px 30px; box-sizing: border-box; font: 400 22px/1.35 var(--font-apple); }
+.tx-phone__island { position: absolute; top: 20px; left: 50%; width: 150px; height: 42px; margin-left: -75px; border-radius: 30px; background: #000; }
+.tx-phone__row { background: #fff; border-radius: 22px; padding: 18px 20px; margin-bottom: 14px; }
+.tx-phone__row b { display: block; font-weight: 600; margin-bottom: 4px; }
+.tx-phone__tag { display: inline-block; font: 600 15px/1 var(--font-apple); padding: 6px 10px; border-radius: var(--radius-pill); margin-bottom: 8px; color: #fff; background: var(--accent); }
+.tx-phone__tag--green { background: #34c759; } .tx-phone__tag--orange { background: #ff8d28; color: #000; } .tx-phone__tag--purple { background: #cb30e0; }
+
+/* ---------- Profundidade de campo ---------- */
+.tx-depth { position: absolute !important; z-index: 6; pointer-events: none; border-radius: 46% 54% 42% 58% / 52% 40% 60% 48%;
+  background: radial-gradient(circle at 35% 30%, #c77dff 0%, #8e2fb8 38%, #250a3a 75%); filter: blur(var(--blur-depth)); opacity: .95; }
+.tx-depth--sharp { filter: blur(2px); }
+.tx-depth--glow { box-shadow: 0 0 140px 30px var(--glow); }
+.tx-streak { position: absolute !important; z-index: 1; pointer-events: none; width: 520px; height: 220px; border-radius: 50% 60% 40% 70% / 60% 40% 70% 40%;
+  background: linear-gradient(100deg, transparent 0%, var(--accent) 30%, var(--accent) 70%, transparent 100%); filter: blur(12px); opacity: .9; transform: rotate(-24deg) skewX(-18deg); }
+.tx-streak--soft { filter: blur(var(--blur-motion)); }
+.tx-glow { position: absolute !important; z-index: 0; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%); pointer-events: none; }
+
+/* ---------- Sticker ---------- */
+.tx-sticker { display: inline-block; padding: 6px 16px 10px; background: var(--impact); color: #ffffff; font: 600 44px/1.05 var(--font-hand);
+  transform: rotate(-12deg); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+
+/* ---------- Objeto em foco (placeholder) ---------- */
+.tx-subject { position: absolute !important; z-index: 3; display: grid; place-items: start center; padding-top: 60px; box-sizing: border-box; text-align: center; font: 500 36px/1.15 var(--font-hand); color: rgba(255, 255, 255, .85);
+  border-radius: 48% 48% 40% 40%; background: radial-gradient(circle at 40% 30%, #f3dcc4 0%, #d8b391 45%, #8a6a52 100%); box-shadow: 0 50px 120px rgba(0, 0, 0, .55); }
+.tx-subject img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Toolbar de vidro (cápsula com ações) ---------- */
+.tx-toolbar { display: inline-flex; align-items: center; gap: 6px; padding: 6px; border-radius: var(--radius-pill); }
+.tx-toolbar .tx-tool { width: 60px; height: 60px; border-radius: var(--radius-pill); display: grid; place-items: center; color: var(--ink); }
+.tx-toolbar .tx-tool svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tx-toolbar .tx-tool--on { background: rgba(255, 255, 255, .16); color: var(--accent); }
+.tx-chips { display: flex; gap: 12px; }
+.tx-chip { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: var(--radius-pill);
+  font: 590 19px/1 var(--font-apple); color: var(--ink); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-low), var(--shadow-chip); }
+.tx-chip svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tx-chip--save { background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%), var(--accent-2); color: #000000; border: 1px solid rgba(255, 255, 255, .5); }
+.tx-glow { position: absolute !important; z-index: 0; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%); pointer-events: none; }

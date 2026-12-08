@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@500&display=swap');
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--font-apple); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+section, header, footer { position: relative; overflow: hidden; padding: 56px 20px; background: var(--paper); color: var(--ink); }
+.wrap { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
+.top { padding-block: 20px 0; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.top a { text-decoration: none; font-weight: 600; }
+
+.mono { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 16px; }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(40px, 9vw, 76px); }
+h2 { font-size: clamp(30px, 6vw, 48px); margin-bottom: 28px; }
+h1 em, h2 em { font-style: normal; color: var(--accent); }
+h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.012em; }
+.lead { font-weight: 300; font-size: clamp(19px, 3.4vw, 24px); line-height: 1.4; max-width: 640px; margin: 20px 0 0; }
+.lead b { font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.actions a { text-decoration: none; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.card { display: block; padding: 24px; text-decoration: none; }
+.card p { margin: 0 0 12px; }
+.card .mono { margin: 0; }
+a.card:hover { border-color: var(--accent); }
+
+.step { color: var(--accent); font-weight: 600; font-size: 15px; display: block; margin-bottom: 8px; }
+footer { padding-block: 32px 48px; font-size: 15px; }
+
+/* o brilho acompanha a altura da seção para não ser cortado em linha reta */
+.tx-glow { top: 0 !important; bottom: 0 !important; height: auto; background: radial-gradient(closest-side, var(--glow), transparent); }
+[data-theme="claro"] .mono { color: rgba(60, 60, 67, .85); }
