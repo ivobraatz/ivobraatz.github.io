@@ -1,6 +1,6 @@
 # Portfólio @builtby.ivo
 
-HTML estático, sem build. `index.html` é a página principal; `assets/ds.css` vem do design system "Carrosséis de Alta Retenção".
+HTML estático, sem build, publicado no GitHub Pages em https://ivobraatz.github.io (push na `main` publica). `index.html` é a página principal; `assets/ds.css` vem do design system "Carrosséis de Alta Retenção".
 
 ## Novo material ("comente QUERO")
 
