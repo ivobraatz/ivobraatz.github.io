@@ -10,40 +10,28 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/ds.css">
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a href="./">Ivo Braatz</a>
-    <a class="tx-glass tx-chip" href="https://instagram.com/builtby.ivo">@builtby.ivo</a>
-  </div>
-</header>
+<nav class="tx-glass nav" aria-label="Seções">
+  <a href="#projetos">Projetos</a>
+  <a href="#materiais">Materiais</a>
+  <a href="#stack">Stack</a>
+  <a href="#sobre">Trajetória</a>
+  <a class="nav__cta" href="#contato">Contato</a>
+</nav>
 
 <main>
-<section>
-  <div class="tx-glow" style="right:-260px;top:0"></div>
+<section class="hero">
+  <div class="glow" style="right:-14rem;top:-8rem"></div>
   <div class="wrap">
-    <p class="mono">Blumenau / Timbó, SC · remoto ou híbrido</p>
+    <p class="mono">Ivo Braatz · Blumenau / Timbó, SC</p>
     <h1>Do banco de dados <em>ao deploy.</em></h1>
-    <p class="lead">Sou o Ivo, <b>desenvolvedor full stack</b>. Construo e opero produtos SaaS com C#/.NET, TypeScript, React, Next.js e Flutter.</p>
+    <p class="lead">Sou desenvolvedor <b>full stack</b>. Construo e opero três plataformas SaaS em produção, com C#/.NET, TypeScript, React, Next.js e Flutter.</p>
+    <div class="logos" aria-label="Tecnologias principais"><img src="assets/ic/csharp.svg" alt="C#"><img src="assets/ic/dotnet.svg" alt=".NET"><img src="assets/ic/typescript.svg" alt="TypeScript"><img src="assets/ic/react.svg" alt="React"><img src="assets/ic/nextdotjs-w.svg" alt="Next.js"><img src="assets/ic/flutter.svg" alt="Flutter"></div>
     <div class="actions">
-      <a class="tx-chip tx-chip--save" href="#materiais">Materiais gratuitos</a>
-      <a class="tx-glass tx-chip" href="#projetos">Ver projetos</a>
-    </div>
-  </div>
-</section>
-
-<section id="materiais">
-  <div class="wrap">
-    <p class="mono">Direto do Instagram</p>
-    <h2>Materiais <em>gratuitos</em></h2>
-    <div class="grid">
-      <!-- Um card por página em m/. Copie este bloco. -->
-      <a class="tx-glass card" href="m/8-ferramentas-github/">
-        <h3>8 ferramentas gratuitas no GitHub ↗</h3>
-        <p>Do mais simples ao mais poderoso: de baixar vídeos no terminal até rodar modelos de IA no notebook sem internet.</p>
-        <p class="mono">08 ferramentas · open-source</p>
-      </a>
+      <a class="btn btn--lime" href="#contato">Disponível para PJ</a>
+      <a class="btn tx-glass" href="#projetos">Ver projetos</a>
     </div>
   </div>
 </section>
@@ -51,90 +39,114 @@
 <section id="projetos" data-theme="claro">
   <div class="wrap">
     <p class="mono">Em produção</p>
-    <h2>Projetos</h2>
-    <div class="grid">
-      <a class="tx-glass tx-glass--light card proj" href="https://datarunner.app">
-        <div class="shot"><img src="assets/img/shot-datarunner.webp" alt="Tela do DataRunner" loading="lazy" width="1000" height="625"></div>
-        <div class="pbody">
-          <div class="head"><img class="ico" src="assets/img/datarunner.svg" alt="" width="44" height="44"><h3>DataRunner ↗</h3></div>
-          <p>Descreva o relatório em português: a IA gera o SQL lendo só o schema. Monitoramento com agent para Windows e Linux, 20 tipos de banco.</p>
-          <p class="mono">.NET · Next.js · PostgreSQL · Redis · Docker</p>
+    <h2>Projetos que <em>estão no ar</em></h2>
+    <div class="rows">
+      <a class="row reveal" href="https://datarunner.app">
+        <div>
+          <div class="row__head"><img class="ico" src="assets/img/datarunner.svg" alt="" width="52" height="52"><h3>DataRunner</h3></div>
+          <p class="mono">datarunner.app ↗</p>
+          <p class="desc">Relatórios SQL agendados e monitoramento de bancos. A IA escreve o SQL lendo só o schema e a entrega chega por e-mail, Slack ou Sheets.</p>
+          <ul class="tech"><li><img src="assets/ic/dotnet.svg" alt="" aria-label="dotnet"></li><li><img src="assets/ic/nextdotjs.svg" alt="">Next.js</li><li><img src="assets/ic/postgresql.svg" alt="">PostgreSQL</li><li><img src="assets/ic/redis.svg" alt="">Redis</li><li><img src="assets/ic/docker.svg" alt="">Docker</li></ul>
         </div>
+        <div class="row__media"><img src="assets/img/shot-datarunner.webp" alt="Painel do DataRunner com gráfico de consultas e entregas" loading="lazy" width="1000" height="625"></div>
       </a>
-      <a class="tx-glass tx-glass--light card proj" href="https://rhflex.com.br">
-        <div class="shot"><img src="assets/img/shot-rhflex.webp" alt="Tela do RHFlex" loading="lazy" width="1000" height="625"></div>
-        <div class="pbody">
-          <div class="head"><img class="ico" src="assets/img/rhflex.png" alt="" width="44" height="44"><h3>RHFlex ↗</h3></div>
-          <p>Controle de ponto multi-tenant, com app offline-first, geofence e biometria do aparelho.</p>
-          <p class="mono">.NET · Next.js · Flutter · Stripe</p>
+      <a class="row reveal" href="https://rhflex.com.br">
+        <div>
+          <div class="row__head"><img class="ico ico--tile" src="assets/img/rhflex.png" alt="" width="52" height="52"><h3>RHFlex</h3></div>
+          <p class="mono">rhflex.com.br ↗</p>
+          <p class="desc">Controle de ponto multi-tenant com app offline-first, geofence e biometria do aparelho, e cobrança recorrente.</p>
+          <ul class="tech"><li><img src="assets/ic/dotnet.svg" alt="" aria-label="dotnet"></li><li><img src="assets/ic/nextdotjs.svg" alt="">Next.js</li><li><img src="assets/ic/flutter.svg" alt="">Flutter</li><li><img src="assets/ic/stripe.svg" alt="">Stripe</li></ul>
         </div>
+        <div class="row__media"><img src="assets/img/shot-rhflex.webp" alt="Painel do RHFlex com presença do dia e pendências" loading="lazy" width="1000" height="625"></div>
       </a>
-      <a class="tx-glass tx-glass--light card proj" href="https://metrifree.com">
-        <div class="shot"><img src="assets/img/shot-metrifree.webp" alt="Tela do MetriFree" loading="lazy" width="1000" height="625"></div>
-        <div class="pbody">
-          <div class="head"><img class="ico" src="assets/img/metrifree.svg" alt="" width="44" height="44"><h3>MetriFree ↗</h3></div>
-          <p>Gestão de redes sociais com calendário editorial, aprovação por link e conectores para 17 redes.</p>
-          <p class="mono">TypeScript · Fastify · Vue 3 · Claude API</p>
+      <a class="row reveal" href="https://metrifree.com">
+        <div>
+          <div class="row__head"><img class="ico" src="assets/img/metrifree.svg" alt="" width="52" height="52"><h3>MetriFree</h3></div>
+          <p class="mono">metrifree.com ↗</p>
+          <p class="desc">Gestão de redes sociais com calendário editorial, aprovação por link sem conta para o cliente e 17 conectores.</p>
+          <ul class="tech"><li><img src="assets/ic/typescript.svg" alt="">TypeScript</li><li><img src="assets/ic/fastify.svg" alt="">Fastify</li><li><img src="assets/ic/vuedotjs.svg" alt="">Vue 3</li><li><img src="assets/ic/postgresql.svg" alt="">PostgreSQL</li></ul>
         </div>
+        <div class="row__media"><img src="assets/img/shot-metrifree.webp" alt="Site do MetriFree com posts agendados" loading="lazy" width="1000" height="625"></div>
       </a>
-      <a class="tx-glass tx-glass--light card proj" href="https://github.com/ivobraatz/pitwall">
-        <div class="shot shot--logo"><img src="assets/img/pitwall.svg" alt="" width="96" height="96"></div>
-        <div class="pbody">
-          <div class="head"><img class="ico" src="assets/img/pitwall.svg" alt="" width="44" height="44"><h3>Pitwall ↗</h3></div>
-          <p>Open source de suporte e rastreamento de erros: agrupa exceções e liga cada chamado ao stack trace.</p>
-          <p class="mono">C#/.NET · TypeScript</p>
+      <a class="row reveal" href="https://github.com/ivobraatz/pitwall">
+        <div>
+          <div class="row__head"><img class="ico" src="assets/ic/pitwall.svg" alt="" width="52" height="52"><h3>Pitwall</h3></div>
+          <p class="mono">github.com/ivobraatz/pitwall ↗</p>
+          <p class="desc">Open source de suporte e rastreamento de erros: agrupa exceções automaticamente e liga cada chamado ao stack trace.</p>
+          <ul class="tech"><li><img src="assets/ic/dotnet.svg" alt="" aria-label="dotnet"></li><li><img src="assets/ic/typescript.svg" alt="">TypeScript</li></ul>
         </div>
+        <div class="row__media row__media--logo"><img src="assets/ic/pitwall.svg" alt="Logo do Pitwall" width="96" height="96"></div>
       </a>
-      <a class="tx-glass tx-glass--light card proj" href="https://amanda-beatriz-nail-designer.vercel.app">
-        <div class="shot"><img src="assets/img/shot-amanda.webp" alt="Tela do site da Amanda Beatriz" loading="lazy" width="1000" height="625"></div>
-        <div class="pbody">
-          <div class="head"><img class="ico" src="assets/img/ico-amanda.webp" alt="" width="44" height="44"><h3>Amanda Beatriz ↗</h3></div>
-          <p>Site de links e agendamento pelo WhatsApp para uma nail designer: alongamento, banho em gel, esmaltação e blindagem.</p>
-          <p class="mono">Site para cliente · Vercel</p>
+      <a class="row reveal" href="https://amanda-beatriz-nail-designer.vercel.app">
+        <div>
+          <div class="row__head"><img class="ico" src="assets/img/ico-amanda.webp" alt="" width="52" height="52"><h3>Amanda Beatriz</h3></div>
+          <p class="mono">amanda-beatriz-nail-designer.vercel.app ↗</p>
+          <p class="desc">Site de links e agendamento pelo WhatsApp para uma nail designer: alongamento, banho em gel, esmaltação e blindagem.</p>
+          <ul class="tech"><li><img src="assets/ic/vercel.svg" alt="">Vercel</li></ul>
         </div>
+        <div class="row__media"><img src="assets/img/shot-amanda.webp" alt="Site da Amanda Beatriz, nail designer" loading="lazy" width="1000" height="625"></div>
       </a>
     </div>
   </div>
 </section>
 
-<section id="sobre">
-  <div class="tx-glow" style="left:-320px;top:60px"></div>
+<section id="materiais">
+  <div class="glow" style="left:-16rem;top:-4rem"></div>
   <div class="wrap">
-    <p class="mono">Quem é o Ivo</p>
+    <p class="mono">Direto do Instagram</p>
+    <h2>Materiais <em>gratuitos</em></h2>
+    <div class="rows">
+      <!-- Um bloco por material em m/. Copie este bloco. -->
+      <div class="empty reveal"><h3>Em breve</h3><p>Comente <b>QUERO</b> nos posts de <b>@builtby.ivo</b> para receber o material.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <p class="mono">Toolkit</p>
+    <h2>Stack do <em>dia a dia</em></h2>
+    <div class="cols reveal">
+      <div><h3>Back-end</h3><ul><li><img src="assets/ic/csharp.svg" alt="">C#</li><li><img src="assets/ic/dotnet.svg" alt="">8 · 9 · 10</li><li><img src="assets/ic/nodedotjs.svg" alt="">Node.js</li><li><img src="assets/ic/fastify-w.svg" alt="">Fastify</li><li><img src="assets/ic/stripe.svg" alt="">Stripe</li></ul></div>
+      <div><h3>Front-end e mobile</h3><ul><li><img src="assets/ic/typescript.svg" alt="">TypeScript</li><li><img src="assets/ic/react.svg" alt="">React</li><li><img src="assets/ic/nextdotjs-w.svg" alt="">Next.js</li><li><img src="assets/ic/vuedotjs.svg" alt="">Vue 3</li><li><img src="assets/ic/tailwindcss.svg" alt="">Tailwind CSS</li><li><img src="assets/ic/flutter.svg" alt="">Flutter</li></ul></div>
+      <div><h3>Dados</h3><ul><li><img src="assets/ic/postgresql.svg" alt="">PostgreSQL</li><li><img src="assets/ic/microsoftsqlserver.svg" alt="">SQL Server</li><li><img src="assets/ic/mysql.svg" alt="">MySQL</li><li><img src="assets/ic/supabase.svg" alt="">Supabase</li><li><img src="assets/ic/redis.svg" alt="">Redis</li></ul></div>
+      <div><h3>Infra e qualidade</h3><ul><li><img src="assets/ic/docker.svg" alt="">Docker</li><li><img src="assets/ic/githubactions.svg" alt="">GitHub Actions</li><li><img src="assets/ic/railway-w.svg" alt="">Railway</li><li><img src="assets/ic/vercel-w.svg" alt="">Vercel</li><li><img src="assets/ic/opentelemetry.svg" alt="">OpenTelemetry</li><li><img src="assets/ic/zabbix.svg" alt="">Zabbix</li><li><img src="assets/ic/veeam.svg" alt="">Veeam</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" data-theme="claro">
+  <div class="wrap">
+    <p class="mono">Trajetória</p>
     <h2>Software com os pés <em>na infraestrutura</em></h2>
-    <div class="grid">
-      <div class="tx-glass card">
-        <h3>Braatz Tecnologia</h3>
-        <p>Desde 2025. Produtos SaaS e sistemas sob medida: APIs, web, mobile e cobrança recorrente.</p>
-        <p class="mono">Desenvolvedor full stack</p>
-      </div>
-      <div class="tx-glass card">
-        <h3>Selbetti Tecnologia</h3>
-        <p>Desde 2022. Incidentes N2/N3, monitoramento com Zabbix, backup com Veeam e automação em PowerShell.</p>
-        <p class="mono">Analista de infraestrutura</p>
-      </div>
-      <div class="tx-glass card">
-        <h3>Formação</h3>
-        <p>Tecnólogo em Gestão da Tecnologia da Informação, UNIASSELVI (2022–2024). Português nativo, inglês intermediário.</p>
-      </div>
+    <div class="rows">
+      <div class="exp reveal"><img src="assets/ic/braatz.png" alt="Logo Braatz Tecnologia"><h3>Braatz Tecnologia</h3><p>Desenvolvedor Full Stack. Produtos SaaS e sistemas sob medida.</p><p class="mono">jan/2025 — atual</p></div>
+      <div class="exp reveal"><img src="assets/ic/selbetti.svg" alt="Logo Selbetti Tecnologia"><h3>Selbetti Tecnologia</h3><p>Analista de Infraestrutura. Incidentes N2/N3, Zabbix, Veeam e PowerShell.</p><p class="mono">mai/2022 — atual</p></div>
+      <div class="exp reveal"><img src="assets/ic/uniasselvi.png" alt="Logo UNIASSELVI"><h3>UNIASSELVI</h3><p>Tecnólogo em Gestão da Tecnologia da Informação.</p><p class="mono">2022 — 2024 · concluído</p></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="tx-glow" style="right:-300px;bottom:-300px"></div>
+<section id="contato">
+  <div class="glow" style="right:-16rem;bottom:-4rem"></div>
   <div class="wrap">
-    <h2>Vamos <em>conversar?</em></h2>
+    <p class="mono">Contato</p>
+    <h2>Vamos construir algo <em>juntos?</em></h2>
+    <p class="lead">Uma ideia, um produto para tirar do papel ou um desafio de engenharia. Disponível para contratação PJ, remoto ou híbrido no Vale do Itajaí.</p>
     <div class="actions">
-      <a class="tx-chip tx-chip--save" href="https://wa.me/5547992419338">WhatsApp</a>
-      <a class="tx-glass tx-chip" href="mailto:contato@braatz.com.br">E-mail</a>
-      <a class="tx-glass tx-chip" href="https://www.linkedin.com/in/ivobraatz">LinkedIn</a>
-      <a class="tx-glass tx-chip" href="https://github.com/ivobraatz">GitHub</a>
+      <a class="btn btn--lime" href="https://wa.me/5547992419338">WhatsApp</a>
+      <a class="btn btn--blue" href="mailto:contato@braatz.com.br">E-mail</a>
+      <a class="btn tx-glass" href="https://www.linkedin.com/in/ivobraatz">LinkedIn</a>
+      <a class="btn tx-glass" href="https://github.com/ivobraatz">GitHub</a>
+      <a class="btn tx-glass" href="https://instagram.com/builtby.ivo">@builtby.ivo</a>
     </div>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap">© 2026 Ivo Braatz</div></footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))
+</script>
 </body>
 </html>

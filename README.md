@@ -10,3 +10,5 @@ HTML estático, sem build, publicado no GitHub Pages em https://ivobraatz.github
 4. Link da DM: `<site>/m/nome-do-material/`.
 
 O modelo tem `noindex`. No GitHub Pages (padrão) pastas com `_` não são publicadas; em outros hosts ele fica acessível pelo endereço direto.
+
+Design: apple-design (Emil Kowalski) sobre o sistema "Carrosséis de Alta Retenção". Ícones das tecnologias em `assets/ic` (originais; versões `-w` em branco para fundo escuro). Vidro só em navegação e botões; conteúdo em listas editoriais.

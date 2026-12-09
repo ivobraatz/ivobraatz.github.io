@@ -13,16 +13,14 @@
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a href="../../">Ivo Braatz</a>
-    <a class="tx-glass tx-chip" href="https://instagram.com/builtby.ivo">@builtby.ivo</a>
-  </div>
-</header>
+<nav class="tx-glass nav" aria-label="Navegação">
+  <a href="../../">Ivo Braatz</a>
+  <a class="nav__cta" href="https://instagram.com/builtby.ivo">Siga @builtby.ivo</a>
+</nav>
 
 <main>
-<section>
-  <div class="tx-glow" style="right:-260px;top:0"></div>
+<section class="hero">
+  <div class="glow" style="right:-14rem;top:-8rem"></div>
   <div class="wrap">
     <p class="mono">Material gratuito</p>
     <h1>TÍTULO <em>DO MATERIAL</em></h1>
@@ -31,17 +29,16 @@
 </section>
 
 <section>
-  <div class="tx-glow" style="left:-320px;top:40px"></div>
   <div class="wrap">
-    <div class="grid">
-      <!-- Um bloco por item. -->
-      <a class="tx-glass card" href="https://example.com">
-        <span class="step">01</span>
+    <div class="rows">
+      <!-- Um bloco por item. O ícone vai em ./icone-01.png (use o logo oficial; para repositório do GitHub sem logo, https://github.com/<dono>.png). -->
+      <a class="item" href="https://example.com">
+        <img class="ico ico--tile" src="../../assets/ic/pitwall.svg" alt="" width="52" height="52">
         <h3>Nome do item ↗</h3>
         <p>O que faz, em uma frase.</p>
       </a>
-      <a class="tx-glass card" href="https://example.com">
-        <span class="step">02</span>
+      <a class="item" href="https://example.com">
+        <img class="ico ico--tile" src="../../assets/ic/pitwall.svg" alt="" width="52" height="52">
         <h3>Nome do item ↗</h3>
         <p>O que faz, em uma frase.</p>
       </a>
@@ -53,8 +50,8 @@
   <div class="wrap">
     <h2>Gostou? <em>Salve esta página.</em></h2>
     <div class="actions">
-      <a class="tx-chip tx-chip--save" href="https://instagram.com/builtby.ivo">Siga @builtby.ivo</a>
-      <a class="tx-glass tx-glass--light tx-chip" href="../../#materiais">Outros materiais</a>
+      <a class="btn btn--lime" href="https://instagram.com/builtby.ivo">Siga @builtby.ivo</a>
+      <a class="btn tx-glass" href="../../#materiais">Outros materiais</a>
     </div>
   </div>
 </section>
