@@ -114,7 +114,6 @@ footer { padding-block: 2rem 3rem; font-size: .9375rem; color: var(--ink-muted);
 .has-wave { padding-bottom: calc(clamp(4rem, 9vw, 7rem) + clamp(4rem, 9vw, 9rem)); }
 .to-claro { --wf: #f2f2f7; } .to-escuro { --wf: #151515; }
 .wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(4.5rem, 11vw, 9.5rem); z-index: 0; pointer-events: none; }
-.wave path { will-change: transform; }
 .spot { position: absolute; left: 0; top: 0; width: 28rem; height: 28rem; margin: -14rem 0 0 -14rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 145, 255, .22), transparent); pointer-events: none; z-index: 0; }
 @media (hover: none) { .spot { display: none; } }
 .marquee { position: relative; z-index: 1; margin-top: 3rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
