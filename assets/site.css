@@ -89,7 +89,7 @@ dl { margin: 0; }
 .exp .mono { margin: 0; grid-column: 2; }
 @media (min-width: 40rem) { .exp { grid-template-columns: 3.5rem 1fr auto; } .exp .mono { grid-column: 3; grid-row: 1 / span 2; text-align: right; } }
 
-.glow { position: absolute; z-index: 0; width: 40rem; height: 40rem; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; }
+.glow { position: absolute; z-index: 0; top: 0 !important; bottom: 0 !important; width: 40rem; max-width: 100%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; }
 footer { padding-block: 2rem 3rem; font-size: .9375rem; color: var(--ink-muted); }
 
 /* Entrada: materializa (blur + escala juntos), só quando há JS e movimento permitido (§12, §14) */
@@ -112,3 +112,4 @@ footer { padding-block: 2rem 3rem; font-size: .9375rem; color: var(--ink-muted);
 .item p { margin: 0; font-weight: 300; }
 .item:active { transform: scale(.99); transition: transform .1s ease-out; }
 .num { font: 500 .75rem/1 var(--font-mono); letter-spacing: .1em; color: var(--accent); }
+.item .mono { display: block; margin: .35rem 0 0; text-transform: none; letter-spacing: .02em; }
