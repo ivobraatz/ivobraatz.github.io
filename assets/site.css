@@ -39,3 +39,48 @@ footer { padding-block: 32px 48px; font-size: 15px; }
 /* o brilho acompanha a altura da seção para não ser cortado em linha reta */
 .tx-glow { top: 0 !important; bottom: 0 !important; height: auto; background: radial-gradient(closest-side, var(--glow), transparent); }
 [data-theme="claro"] .mono { color: rgba(60, 60, 67, .85); }
+
+/* ---- cards de projeto com miniatura animada ---- */
+.proj { padding: 0; overflow: hidden; }
+.proj .shot { position: relative; height: 150px; background: #151515; overflow: hidden; display: grid; place-items: center; color: #fff; font: 500 13px/1.3 var(--font-mono); }
+.proj .pbody { padding: 20px 24px 24px; }
+.proj .head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.proj .head h3 { margin: 0; }
+.proj .ico { width: 44px; height: 44px; border-radius: 12px; flex: none; object-fit: cover; }
+.proj .pbody p { margin: 0 0 12px; }
+.proj .shot > * { position: relative; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { 0%, 15% { opacity: 0; transform: translateY(8px); } 30%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ring { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes pop { 0%, 10% { transform: scale(0); } 25%, 90% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes pan { from { transform: scale(1.08) translateY(0); } to { transform: scale(1.2) translateY(-5%); } }
+@keyframes scan { from { top: 0; } to { top: 100%; } }
+
+/* DataRunner: pergunta em português vira tabela */
+.s-dr { align-content: center; gap: 10px; justify-items: start; padding: 0 28px; }
+.s-dr .q::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.15em; background: #6cb4ff; animation: blink 1s steps(1) infinite; }
+.s-dr .r { display: flex; gap: 8px; width: 100%; opacity: 0; animation: rise 5s infinite; }
+.s-dr .r i { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .22); flex: 1; }
+.s-dr .r i:first-child { flex: 2; background: #6cb4ff; }
+.s-dr .r:nth-of-type(2) { animation-delay: .35s; } .s-dr .r:nth-of-type(3) { animation-delay: .7s; } .s-dr .r:nth-of-type(4) { animation-delay: 1.05s; }
+/* RHFlex: ponto com geofence */
+.s-rh { background: radial-gradient(circle at 50% 55%, #1d3d2e, #151515 70%); }
+.s-rh b { width: 64px; height: 64px; border-radius: 50%; background: #34c759; display: grid; place-items: center; color: #000; font-size: 11px; font-weight: 600; z-index: 2; }
+.s-rh::before, .s-rh::after { content: ""; position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #34c759; animation: ring 2.4s infinite; }
+.s-rh::after { animation-delay: 1.2s; }
+/* MetriFree: calendário se preenchendo */
+.s-mf { align-content: center; }
+.s-mf div { display: grid; grid-template-columns: repeat(7, 26px); gap: 6px; }
+.s-mf i { height: 26px; border-radius: 7px; background: rgba(255, 255, 255, .1); position: relative; }
+.s-mf i.on::after { content: ""; position: absolute; inset: 4px; border-radius: 4px; background: #C9F53B; animation: pop 4s infinite; animation-delay: var(--d); }
+.s-mf i.on:nth-child(3n+1)::after { background: #3355FF; }
+/* Pitwall: erros agrupados, varredura de stack trace */
+.s-pw { grid-template-columns: 1fr; align-content: center; gap: 8px; padding: 0 28px; justify-items: stretch; }
+.s-pw .e { width: 100%; display: flex; align-items: center; gap: 10px; }
+.s-pw .e::before { content: "500"; background: #ff4245; color: #fff; border-radius: 6px; padding: 2px 6px; font-size: 11px; }
+.s-pw .e i { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .2); flex: 1; }
+.s-pw::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent); opacity: .5; animation: scan 3s linear infinite; }
+/* Amanda: foto com movimento lento */
+.s-am { background: #000; }
+.s-am img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; animation: pan 8s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .proj .shot *, .proj .shot::before, .proj .shot::after { animation: none !important; } .s-dr .r, .s-mf i.on::after { opacity: 1; transform: none; } }
