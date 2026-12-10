@@ -1,0 +1,255 @@
+/* Estilos específicos da página /pc — construídos sobre assets/ds.css e assets/site.css */
+
+/* Contraste legível da nav sobre seções claras e adaptação limpa no mobile */
+.nav {
+  --glass: rgba(21, 21, 21, .76);
+  --glass-border: rgba(255, 255, 255, .18);
+}
+@media (max-width: 36rem) {
+  .nav { gap: .15rem; padding: .3rem; }
+  .nav a { padding: .48rem .78rem; font-size: .875rem; }
+  .nav__mob-hide { display: none; }
+}
+
+/* Faixa de confiança no hero */
+.pc-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 2.25rem;
+  list-style: none;
+  padding: 0;
+}
+.pc-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.pc-trust svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: var(--accent-2);
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Grade de serviços (limpa, editorial, sem cartões pesados) */
+.pc-services {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--separator);
+}
+@media (min-width: 48rem) {
+  .pc-services {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 3rem;
+  }
+}
+
+.pc-svc {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: .3rem 1.15rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--separator);
+  text-decoration: none;
+  align-items: start;
+  transition: transform .12s ease-out;
+}
+.pc-svc:active {
+  transform: scale(.99);
+}
+.pc-svc__ico {
+  grid-row: span 3;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: .875rem;
+  background: #ffffff;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06), 0 8px 20px rgba(0, 0, 0, .06);
+  border: 1px solid rgba(0, 0, 0, .05);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.pc-svc__ico svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pc-svc:hover .pc-svc__ico {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.pc-svc h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.pc-svc__arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  flex: none;
+  transition: transform .2s ease;
+}
+.pc-svc:hover .pc-svc__arrow {
+  transform: translate(2px, -2px);
+}
+.pc-svc p {
+  margin: .15rem 0 0;
+  font-size: .96875rem;
+  line-height: 1.45;
+  font-weight: 400;
+  color: rgba(21, 21, 21, .76);
+}
+.pc-svc__cta {
+  margin-top: .45rem;
+  font: 500 .75rem/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #0066cc;
+}
+
+/* Diferenciais (4 pilares em coluna editorial sobre fundo escuro) */
+.pc-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2.25rem 2rem;
+  border-top: 1px solid var(--separator);
+  padding-top: 2rem;
+}
+.pc-pillar__ico {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .75rem;
+  background: rgba(0, 145, 255, .14);
+  border: 1px solid rgba(0, 145, 255, .28);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+.pc-pillar__ico--lime {
+  background: rgba(215, 242, 48, .14);
+  border-color: rgba(215, 242, 48, .3);
+  color: var(--accent-2);
+}
+.pc-pillar__ico svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pc-pillar h3 {
+  font-size: 1.35rem;
+  margin-bottom: .5rem;
+}
+.pc-pillar p {
+  margin: 0;
+  font-weight: 300;
+  color: rgba(255, 255, 255, .82);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Faixa Empresas dentro dos diferenciais */
+.pc-b2b {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+@media (min-width: 48rem) {
+  .pc-b2b {
+    grid-template-columns: 1.4fr auto;
+    gap: 2.5rem;
+  }
+}
+.pc-b2b h3 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin-bottom: .5rem;
+}
+.pc-b2b p {
+  margin: 0;
+  font-weight: 300;
+  color: rgba(255, 255, 255, .82);
+  max-width: 38rem;
+}
+
+/* Passos numerados (Como funciona) */
+.pc-step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: .2rem 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--separator);
+  align-items: baseline;
+}
+.pc-step__num {
+  font: 600 1rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  color: #0077ed;
+}
+.pc-step h3 {
+  font-size: 1.4rem;
+}
+.pc-step p {
+  margin: .35rem 0 0;
+  grid-column: 2;
+  font-weight: 400;
+  color: rgba(21, 21, 21, .76);
+  max-width: 42rem;
+}
+
+/* Dúvidas rápidas */
+.pc-faq {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+.pc-faq .kv dd {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: rgba(21, 21, 21, .84);
+}
+
+/* Metadados de contato */
+.pc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--separator);
+  font: 500 .8125rem/1.5 var(--font-mono);
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-svc, .pc-svc__ico, .pc-svc__arrow { transition: none; }
+  .pc-svc:hover .pc-svc__ico, .pc-svc:hover .pc-svc__arrow, .pc-svc:active { transform: none; }
+}
