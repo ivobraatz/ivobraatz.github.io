@@ -1,11 +1,12 @@
 /* Estilos específicos da página /pc — construídos sobre assets/ds.css e assets/site.css */
 
-/* Contraste legível da nav sobre seções claras e adaptação limpa no mobile */
+/* Contraste legível da nav sobre seções claras, sem scroll interno e limpa no mobile */
 .nav {
   --glass: rgba(21, 21, 21, .76);
   --glass-border: rgba(255, 255, 255, .18);
+  overflow: visible;
 }
-@media (max-width: 36rem) {
+@media (max-width: 44rem) {
   .nav { gap: .15rem; padding: .3rem; }
   .nav a { padding: .48rem .78rem; font-size: .875rem; }
   .nav__mob-hide { display: none; }
